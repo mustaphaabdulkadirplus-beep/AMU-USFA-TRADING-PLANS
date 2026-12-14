@@ -1,0 +1,11 @@
+
+{
+  "name": "AMU’USFA TRADING™",
+  "short_name": "AMU’USFA",
+  "description": "Trading plans, risk calculator and journal",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f7f5",
+  "theme_color": "#b18a39",
+  "icons": []
+}
