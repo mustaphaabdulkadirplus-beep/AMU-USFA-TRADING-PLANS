@@ -1,0 +1,44 @@
+
+# AMU’USFA TRADING™ — Phase 01
+
+A lightweight, responsive Progressive Web App (PWA) starter for Android and desktop.
+
+## Included
+
+- Dashboard
+- Trading plan creation, listing and deletion
+- Position-size estimate calculator
+- Trading journal creation, listing and deletion
+- SMC/ICT pre-trade checklist
+- Local persistence with browser localStorage
+- PWA manifest and service worker for install/offline app shell
+
+## Run locally
+
+The app is static HTML/CSS/JavaScript. For the service worker and install prompt, serve it over HTTPS or localhost.
+
+Example with Python:
+
+```bash
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+## Android use
+
+1. Upload the folder to a static HTTPS host (for example GitHub Pages or Netlify).
+2. Open the hosted URL in Chrome on Android.
+3. Use Chrome menu → Install app / Add to Home screen.
+
+## Important limitations
+
+This first phase stores data only on the current browser/device. It does not yet have public user accounts, cloud sync, live prices, broker connection, economic-news feed or shared database. Those require a backend and security design in later phases.
+
+Calculator formula:
+
+`risk amount = balance × risk % ÷ 100`
+
+`position size = risk amount ÷ (stop distance × value per unit per 1.00 lot)`
+
+Always confirm the actual contract/pip/point value in your broker's MT5 symbol specifications before placing a trade. The default EURUSD estimate assumes USD account currency and approximately $10 per pip for one standard lot; the XAUUSD value must be set to match the broker's contract specifications.
