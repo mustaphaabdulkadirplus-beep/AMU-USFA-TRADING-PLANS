@@ -1,0 +1,239 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b18a39">
+<meta name="description" content="AMU'USFA TRADING — plans, risk calculator and trading journal.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<title>AMU'USFA TRADING™</title>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="#home">
+<span class="crown">♛</span>
+<span><b>AMU’USFA</b><small>TRADING™</small></span>
+</a>
+<button id="installBtn" class="install hidden">Install app</button>
+</header>
+
+<main>
+<section id="home" class="view active">
+<div class="welcome">
+<p class="eyebrow">DISCIPLINE • STRATEGY • KNOWLEDGE</p>
+<h1>Your trading<br><em>workspace.</em></h1>
+<p class="muted">Plan every trade. Manage every risk. Review every decision.</p>
+</div>
+
+<div class="stats">
+<article><span>Saved plans</span><strong id="planCount">0</strong></article>
+<article><span>Journal entries</span><strong id="tradeCount">0</strong></article>
+<article><span>Risk per trade</span><strong>Set yours</strong></article>
+</div>
+
+<h2>Workspace</h2>
+<div class="tiles">
+<button data-go="plans"><i>▤</i><b>Trading Plans</b><small>Create & manage</small></button>
+<button data-go="calculator"><i>⌗</i><b>Risk Calculator</b><small>Position sizing</small></button>
+<button data-go="journal"><i>▣</i><b>Trading Journal</b><small>Record your trades</small></button>
+<button data-go="analysis"><i>⌁</i><b>Market Checklist</b><small>SMC / ICT / Price Action</small></button>
+</div>
+
+<div class="notice">
+<b>Trading rule</b>
+<p>Protect your capital first. A calculator helps estimate risk; it cannot guarantee a result.</p>
+</div>
+</section>
+
+<section id="plans" class="view">
+<div class="pagehead">
+<p class="eyebrow">PLAN BEFORE YOU TRADE</p>
+<h1>Trading plans</h1>
+<p class="muted">Create a setup and keep your rules in one place.</p>
+</div>
+
+<form id="planForm" class="panel">
+<label>Plan title
+<input name="title" placeholder="e.g. London session setup" required>
+</label>
+
+<div class="two">
+<label>Market
+<select name="market">
+<option>XAUUSD</option>
+<option>EURUSD</option>
+<option>GBPUSD</option>
+<option>BTCUSD</option>
+<option>Other</option>
+</select>
+</label>
+
+<label>Timeframe
+<select name="timeframe">
+<option>H1 / M15 / M5</option>
+<option>H4 / H1 / M15</option>
+<option>M15 / M5 / M1</option>
+<option>Daily</option>
+<option>Other</option>
+</select>
+</label>
+</div>
+
+<div class="two">
+<label>Direction
+<select name="direction">
+<option>Wait for confirmation</option>
+<option>Buy</option>
+<option>Sell</option>
+</select>
+</label>
+
+<label>Risk (%)
+<input name="risk" type="number" min="0.01" max="100" step="0.01" value="0.10" required>
+</label>
+</div>
+
+<label>Entry conditions
+<textarea name="conditions" rows="3" placeholder="Bias, liquidity, BOS/CHOCH, FVG, confirmation..."></textarea>
+</label>
+
+<label>Stop-loss / Take-profit rules
+<textarea name="rules" rows="2" placeholder="Where is the invalidation? What is the target?"></textarea>
+</label>
+
+<button class="primary" type="submit">Save trading plan</button>
+</form>
+
+<div id="plansList" class="stack"></div>
+</section>
+
+<section id="calculator" class="view">
+<div class="pagehead">
+<p class="eyebrow">RISK MANAGEMENT</p>
+<h1>Risk calculator</h1>
+<p class="muted">Estimate position size using your account risk and stop distance.</p>
+</div>
+
+<form id="calcForm" class="panel">
+<label>Account balance (USD)
+<input id="balance" type="number" value="100000" min="0" step="any" required>
+</label>
+
+<div class="two">
+<label>Risk (%)
+<input id="riskPct" type="number" value="0.10" min="0.01" step="any" required>
+</label>
+
+<label>Stop distance (pips / price units)
+<input id="stop" type="number" value="20" min="0.000001" step="any" required>
+</label>
+</div>
+
+<label>Instrument / pip value per 1.00 lot (USD)
+<select id="instrument">
+<option value="10">EURUSD — approx. $10 per pip</option>
+<option value="1">XAUUSD — enter your broker's value below</option>
+<option value="1">Custom instrument</option>
+</select>
+</label>
+
+<label>Value per unit for 1.00 lot (USD)
+<input id="unitValue" type="number" value="10" min="0.000001" step="any" required>
+</label>
+
+<button class="primary" type="submit">Calculate position size</button>
+</form>
+
+<div id="calcResult" class="result" aria-live="polite">
+<span>Estimated risk amount</span>
+<strong>—</strong>
+<small>Enter your values to calculate.</small>
+</div>
+
+<p class="fine">
+Important: pip/point value differs by symbol, contract size, account currency and broker. For XAUUSD, confirm the value per $1.00 price move for 1 lot in your MT5 symbol specifications. This is an estimate, not a trade signal.
+</p>
+</section>
+
+<section id="journal" class="view">
+<div class="pagehead">
+<p class="eyebrow">REVIEW YOUR EXECUTION</p>
+<h1>Trading journal</h1>
+<p class="muted">Record trades, outcomes and lessons.</p>
+</div>
+
+<form id="tradeForm" class="panel">
+<div class="two">
+<label>Market
+<input name="market" placeholder="XAUUSD" required>
+</label>
+
+<label>Date
+<input name="date" type="date" required>
+</label>
+</div>
+
+<div class="two">
+<label>Direction
+<select name="direction">
+<option>Buy</option>
+<option>Sell</option>
+</select>
+</label>
+
+<label>Result (USD)
+<input name="result" type="number" step="any" required placeholder="e.g. 25 or -10">
+</label>
+</div>
+
+<label>Setup / strategy
+<input name="setup" placeholder="BOS + FVG, liquidity sweep...">
+</label>
+
+<label>Lesson
+<textarea name="lesson" rows="2" placeholder="What went well? What will you improve?"></textarea>
+</label>
+
+<button class="primary" type="submit">Save journal entry</button>
+</form>
+
+<div id="journalList" class="stack"></div>
+</section>
+
+<section id="analysis" class="view">
+<div class="pagehead">
+<p class="eyebrow">PRE-TRADE DISCIPLINE</p>
+<h1>Market checklist</h1>
+<p class="muted">Tick each condition before considering a trade.</p>
+</div>
+
+<div class="panel checklist">
+<label><input type="checkbox"> Higher-timeframe bias is clear</label>
+<label><input type="checkbox"> Liquidity target / sweep identified</label>
+<label><input type="checkbox"> BOS or CHOCH confirmed</label>
+<label><input type="checkbox"> Entry zone identified (FVG / OB)</label>
+<label><input type="checkbox"> Stop-loss is at valid invalidation</label>
+<label><input type="checkbox"> Risk is within my daily limit</label>
+<label><input type="checkbox"> No high-impact news conflict</label>
+<label><input type="checkbox"> Risk-to-reward meets my plan</label>
+</div>
+
+<div class="notice">
+<b>Remember</b>
+<p>A checklist supports consistency. It does not predict market direction or guarantee profits.</p>
+</div>
+</section>
+</main>
+
+<nav class="bottomnav">
+<button class="navitem selected" data-go="home"><span>⌂</span>Home</button>
+<button class="navitem" data-go="plans"><span>▤</span>Plans</button>
+<button class="navitem" data-go="calculator"><span>⌗</span>Risk</button>
+<button class="navitem" data-go="journal"><span>▣</span>Journal</button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
